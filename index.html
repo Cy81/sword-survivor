@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+    <meta name="theme-color" content="#070e19" />
+    <title>万剑归宗 · Sword Survivor</title>
+  </head>
+  <body>
+    <main id="stage">
+      <canvas id="overlay" aria-hidden="true"></canvas>
+      <div id="ui">
+        <section id="menu" data-testid="menu">
+          <div class="corners"><i></i><i></i><i></i><i></i></div>
+          <div class="brand">
+            <h1 aria-label="万剑归宗"></h1>
+            <div class="english">Sword Survivor</div>
+            <div class="sub">灵剑降世</div>
+            <div class="actions">
+              <button data-testid="start-btn" class="bar primary" id="start">
+                <span data-icon="sword"></span>开始斗法
+              </button>
+              <button data-testid="daily-btn" class="bar" id="daily">
+                <span data-icon="sun"></span>每日挑战
+              </button>
+            </div>
+            <div class="best"><span data-icon="crown"></span>最高纪录 <b id="record">0</b></div>
+          </div>
+          <div class="hints">
+            <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / 方向键 移动</span>
+            <span><kbd>空格</kbd> 缩地</span>
+            <span><span data-icon="drag"></span>触屏拖动</span>
+          </div>
+        </section>
+        <section id="hud" hidden>
+          <header>
+            <div id="timer">00:00</div>
+            <div id="count"></div>
+            <div id="boss" hidden>蚀月妖王<div class="meter"><i></i></div></div>
+          </header>
+          <div id="combo">连斩 <b></b></div>
+          <div id="leading"></div>
+          <div id="banner" hidden></div>
+          <div id="status">
+            <div id="skills"></div>
+            <div id="vital"><span>命</span><div class="meter"><i></i></div><small></small></div>
+          </div>
+          <button data-icon="dash" id="dash" aria-label="缩地成寸"></button>
+          <div id="xp" class="meter"><i></i></div>
+          <div id="stick" hidden><i></i></div>
+        </section>
+        <div id="flash"></div>
+        <section class="veil" data-testid="upgrade-overlay" id="upgrade" hidden>
+          <div class="eyebrow" id="next-level"></div>
+          <h2>选择功法</h2>
+          <div id="cards"></div>
+        </section>
+        <section class="veil" id="dead" data-testid="dead-overlay" hidden>
+          <article>
+            <h2>道消身陨</h2>
+            <dl id="result"></dl>
+            <button class="bar primary" id="restart" data-testid="restart-btn">再来一局</button>
+            <button class="bar" id="home" data-testid="menu-btn">返回山门</button>
+          </article>
+        </section>
+        <section class="veil" id="paused" data-testid="pause-overlay" hidden>
+          <article>
+            <h2>凝神静息</h2>
+            <button class="bar primary" id="resume" data-testid="resume-btn">继续</button>
+            <button class="bar" id="again" data-testid="pause-menu-btn">返回山门</button>
+          </article>
+        </section>
+        <nav>
+          <button id="mute" data-testid="mute-btn" aria-label="音效开关" data-icon="sound"></button>
+          <button id="pause" data-testid="pause-btn" hidden aria-label="暂停" data-icon="pause"></button>
+        </nav>
+      </div>
+      <div id="loading">凝聚灵气 <progress max="1" value="0"></progress></div>
+    </main>
+    <aside>建议横屏体验</aside>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
